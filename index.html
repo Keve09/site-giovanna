@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Giovanna ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  background: linear-gradient(to right, #ff9a9e, #fad0c4);
+  font-family: Arial;
+  text-align: center;
+  color: white;
+  overflow-x: hidden;
+}
+
+.container {
+  margin-top: 80px;
+}
+
+h1 {
+  font-size: 3em;
+}
+
+p {
+  font-size: 1.4em;
+}
+
+img {
+  width: 150px;
+  margin: 10px;
+}
+
+/* BOTÕES */
+button {
+  background: white;
+  color: #ff4b5c;
+  border: none;
+  padding: 15px 25px;
+  font-size: 18px;
+  border-radius: 15px;
+  cursor: pointer;
+  margin: 10px;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.1);
+}
+
+/* CARTA */
+.carta {
+  width: 300px;
+  background: white;
+  color: black;
+  margin: 30px auto;
+  border-radius: 10px;
+  padding: 20px;
+  display: none;
+  animation: abrir 1s ease forwards;
+}
+
+@keyframes abrir {
+  from {transform: scale(0); opacity: 0;}
+  to {transform: scale(1); opacity: 1;}
+}
+
+/* CORAÇÕES */
+.corações {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.coração {
+  position: absolute;
+  animation: subir 5s linear infinite;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Giovanna 💖</h1>
+
+  <p>Eu te amo muito ❤️</p>
+
+  <!-- HELLO KITTY -->
+  <div>
+    <img src="https://i.imgur.com/3ZQ3Z4T.png">
+    <img src="https://i.imgur.com/V4RclNb.png">
+    <img src="https://i.imgur.com/8Km9tLL.png">
+  </div>
+
+  <p id="contador"></p>
+
+  <button onclick="abrirCarta()">Abrir carta 💌</button>
+  <button onclick="resposta()">Quer ficar comigo pra sempre? 💍</button>
+
+  <div class="carta" id="carta">
+    <h3>Pra você 💖</h3>
+    <p>
+      Desde que te conheci naquele dia às 22:17... <br><br>
+      tudo mudou pra melhor na minha vida. <br><br>
+      Você é especial demais pra mim ❤️
+    </p>
+  </div>
+</div>
+
+<div class="corações" id="corações"></div>
+
+<!-- MÚSICA -->
+<audio autoplay loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// DATA CERTA
+const dataInicio = new Date("2026-03-16T22:17:00");
+
+function atualizarContador() {
+  const agora = new Date();
+  const diff = agora - dataInicio;
+
+  const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const horas = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const minutos = Math.floor((diff / (1000 * 60)) % 60);
+
+  document.getElementById("contador").innerText =
+    `Estamos juntos há ${dias} dias, ${horas} horas e ${minutos} minutos 💖`;
+}
+
+setInterval(atualizarContador, 1000);
+
+// CARTA
+function abrirCarta() {
+  document.getElementById("carta").style.display = "block";
+}
+
+// BOTÃO
+function resposta() {
+  alert("Resposta correta: SIM 😡❤️");
+}
+
+// CORAÇÕES
+function criarCoração() {
+  const coração = document.createElement("div");
+  coração.classList.add("coração");
+  coração.innerHTML = "❤️";
+
+  coração.style.left = Math.random() * 100 + "vw";
+  coração.style.fontSize = Math.random() * 20 + 20 + "px";
+
+  document.getElementById("corações").appendChild(coração);
+
+  setTimeout(() => coração.remove(), 5000);
+}
+
+setInterval(criarCoração, 300);
+</script>
+
+</body>
+</html>
